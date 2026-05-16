@@ -11,6 +11,7 @@ export const translations = {
     appEyebrow: 'Meu jardim em ordem',
     appIntro:
       'Cadastre suas plantas e acompanhe os cuidados direto no navegador.',
+    appTagline: 'Your living map of plants.',
     approximateLocation: 'Localização aproximada.',
     authCreateAccount: 'Criar conta',
     authEmail: 'Email',
@@ -64,6 +65,10 @@ export const translations = {
     longitude: 'Longitude',
     mapDisclaimer:
       'Dados climáticos da região nativa estimada são apenas contexto. Verifique o solo antes de regar.',
+    menuAccountTitle: 'Conta',
+    menuCloseLabel: 'Fechar menu',
+    menuOpenLabel: 'Abrir menu',
+    menuTitle: 'Menu',
     mapPickActive:
       'Clique no mapa-múndi para preencher latitude e longitude no formulário.',
     mapPickButton: 'Escolher local no mapa',
@@ -164,6 +169,7 @@ export const translations = {
     agendaKicker: 'Agenda',
     appEyebrow: 'My garden, organized',
     appIntro: 'Register your plants and track care right in the browser.',
+    appTagline: 'Your living map of plants.',
     approximateLocation: 'Approximate location.',
     authCreateAccount: 'Create account',
     authEmail: 'Email',
@@ -217,6 +223,10 @@ export const translations = {
     longitude: 'Longitude',
     mapDisclaimer:
       'Weather data from the estimated native region is context only. Check the soil before watering.',
+    menuAccountTitle: 'Account',
+    menuCloseLabel: 'Close menu',
+    menuOpenLabel: 'Open menu',
+    menuTitle: 'Menu',
     mapPickActive:
       'Click the world map to fill latitude and longitude in the form.',
     mapPickButton: 'Choose location on map',

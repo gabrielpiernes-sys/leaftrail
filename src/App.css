@@ -3,38 +3,76 @@
   min-height: 100vh;
   margin: 0 auto;
   display: grid;
-  gap: 36px;
-  padding: 44px 24px;
+  gap: 28px;
+  padding: 28px 24px 44px;
 }
 
 .hero {
   display: flex;
   align-items: center;
-  gap: 22px;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid #d8e7dd;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.07);
+  padding: 14px 16px;
+}
+
+.brand-lockup {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
 .plant-mark {
-  width: 78px;
-  height: 78px;
+  width: 58px;
+  height: 58px;
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #d9f99d, #86efac);
-  box-shadow: 0 18px 45px rgba(22, 101, 52, 0.16);
+  border-radius: 18px;
+  background: #fef7f9;
+  box-shadow: inset 0 0 0 1px #f8dce7;
 }
 
-.plant-mark span {
-  width: 34px;
-  height: 48px;
-  border-radius: 42px 42px 8px 42px;
-  background: #166534;
-  transform: rotate(28deg);
+.leaftrail-logo {
+  width: 46px;
+  height: 52px;
+  display: block;
+  overflow: visible;
+}
+
+.leaftrail-logo-pin {
+  fill: #f9a8d4;
+  opacity: 0.9;
+}
+
+.leaftrail-logo-leaf {
+  fill: #86efac;
+  stroke: #166534;
+  stroke-linejoin: round;
+  stroke-width: 2.8;
+}
+
+.leaftrail-logo-vein {
+  fill: none;
+  stroke: #166534;
+  stroke-linecap: round;
+  stroke-width: 2.6;
+}
+
+.leaftrail-logo-dot {
+  fill: #ffffff;
+  stroke: #166534;
+  stroke-width: 2.6;
 }
 
 .hero-copy {
   display: grid;
-  gap: 8px;
+  gap: 4px;
+  min-width: 0;
 }
 
 .eyebrow,
@@ -55,7 +93,7 @@ h3 {
 }
 
 h1 {
-  font-size: 48px;
+  font-size: 34px;
   line-height: 1;
 }
 
@@ -71,49 +109,121 @@ h3 {
   max-width: 620px;
   margin: 0;
   color: #3f4f46;
-  font-size: 18px;
+  font-size: 15px;
 }
 
-.language-switcher {
-  margin-left: auto;
+.menu-button {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
   display: grid;
-  gap: 8px;
-  color: #3f4f46;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.language-switcher > div {
-  display: flex;
-  gap: 6px;
-  padding: 4px;
+  place-items: center;
+  gap: 0;
   border: 1px solid #cfe3d5;
   border-radius: 8px;
   background: #ffffff;
+  padding: 10px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
 }
 
-.language-option {
-  min-height: 34px;
-  background: transparent;
-  color: #335443;
-  padding: 7px 10px;
+.menu-button:hover {
+  background: #f0fdf4;
 }
 
-.language-option:hover,
-.language-option.active {
-  background: #dcfce7;
-  color: #166534;
+.menu-button span {
+  width: 22px;
+  height: 2px;
+  display: block;
+  border-radius: 999px;
+  background: #166534;
+}
+
+.account-menu-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 260ms;
+}
+
+.account-menu-layer-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.account-menu-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: rgba(6, 25, 14, 0);
+  padding: 0;
+  transition: background 220ms ease;
+}
+
+.account-menu-overlay:hover {
+  background: rgba(6, 25, 14, 0);
+}
+
+.account-menu-layer-open .account-menu-overlay {
+  background: rgba(6, 25, 14, 0.38);
+}
+
+.account-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(390px, 92vw);
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  overflow-y: auto;
+  border-left: 1px solid #d8e7dd;
+  background: #ffffff;
+  box-shadow: -24px 0 50px rgba(15, 23, 42, 0.18);
+  padding: 22px;
+  transform: translateX(104%);
+  transition: transform 260ms ease;
+}
+
+.account-menu-layer-open .account-drawer {
+  transform: translateX(0);
+}
+
+.account-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.drawer-close-button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #f8dce7;
+  background: #fff7fb;
+  color: #9f1239;
+  padding: 0;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.drawer-close-button:hover {
+  background: #ffe4ef;
 }
 
 .auth-panel {
-  width: min(360px, 100%);
+  width: 100%;
   display: grid;
   gap: 12px;
   border: 1px solid #d8e7dd;
   border-radius: 8px;
-  background: #ffffff;
+  background: #fbfefc;
   padding: 14px;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
 }
 
 .auth-actions {
@@ -181,6 +291,37 @@ h3 {
   gap: 10px;
   border-top: 1px solid #e5f0e8;
   padding-top: 12px;
+}
+
+.drawer-language {
+  display: grid;
+  gap: 8px;
+  border: 1px solid #d8e7dd;
+  border-radius: 8px;
+  background: #fbfefc;
+  padding: 14px;
+  color: #3f4f46;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.drawer-language > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.language-option {
+  min-height: 40px;
+  background: #ffffff;
+  color: #335443;
+  padding: 8px 10px;
+}
+
+.language-option:hover,
+.language-option.active {
+  background: #dcfce7;
+  color: #166534;
 }
 
 .agenda-grid {
@@ -411,8 +552,12 @@ textarea:focus {
   display: grid;
   place-items: center;
   border: 1px solid #d6e8da;
-  color: #166534;
-  font-size: 34px;
+  background: #fef7f9;
+}
+
+.plant-photo-logo {
+  width: 42%;
+  height: auto;
 }
 
 .form-photo-preview {
@@ -948,16 +1093,6 @@ dd {
     grid-template-columns: 1fr;
   }
 
-  .hero {
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .language-switcher {
-    width: 100%;
-    margin-left: 0;
-  }
-
   .auth-panel {
     width: 100%;
   }
@@ -965,15 +1100,72 @@ dd {
 
 @media (max-width: 640px) {
   .app {
-    padding: 28px 18px;
+    gap: 18px;
+    padding: 14px 12px 28px;
   }
 
   .hero {
-    display: grid;
+    gap: 12px;
+    padding: 10px 12px;
   }
 
   h1 {
-    font-size: 40px;
+    font-size: 27px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  .plant-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+  }
+
+  .leaftrail-logo {
+    width: 38px;
+    height: 43px;
+  }
+
+  .intro {
+    font-size: 13px;
+  }
+
+  .menu-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .account-drawer {
+    width: min(360px, 94vw);
+    padding: 18px;
+  }
+
+  .plant-form,
+  .plants-panel,
+  .agenda-panel,
+  .map-panel {
+    gap: 14px;
+    padding: 16px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  }
+
+  .online-search-box {
+    padding: 14px;
+  }
+
+  .empty-state {
+    padding: 18px;
+  }
+
+  button,
+  .photo-upload-button {
+    min-height: 44px;
   }
 
   .form-row,
@@ -986,11 +1178,11 @@ dd {
   .form-photo-preview,
   .plant-card-photo {
     width: 100%;
-    height: 180px;
+    height: 150px;
   }
 
   .world-map {
-    height: 340px;
+    height: 300px;
   }
 
   .map-header {
@@ -1027,5 +1219,10 @@ dd {
 
   .plant-card-header {
     display: grid;
+  }
+
+  .plant-card {
+    gap: 14px;
+    padding: 14px;
   }
 }

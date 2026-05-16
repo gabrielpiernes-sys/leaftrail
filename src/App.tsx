@@ -471,8 +471,37 @@ function PlantPhoto({
       className={`plant-photo plant-photo-placeholder ${className}`}
       role="img"
     >
-      🪴
+      <LeafTrailLogo className="plant-photo-logo" />
     </div>
+  )
+}
+
+type LeafTrailLogoProps = {
+  className?: string
+}
+
+function LeafTrailLogo({ className = '' }: LeafTrailLogoProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`leaftrail-logo ${className}`}
+      focusable="false"
+      viewBox="0 0 64 72"
+    >
+      <path
+        className="leaftrail-logo-pin"
+        d="M32 69c-2.6-9.6-13.4-16.4-13.4-30.8C18.6 27.7 24.3 18 32 18s13.4 9.7 13.4 20.2C45.4 52.6 34.6 59.4 32 69Z"
+      />
+      <path
+        className="leaftrail-logo-leaf"
+        d="M33.1 7.4c13.7 1.8 22.8 11 22.1 22.4-.7 12.1-11.9 21.8-25.5 20.4C18.2 49 9.7 40.8 8.8 29.6c8.4.5 16.8-2.5 24.3-22.2Z"
+      />
+      <path
+        className="leaftrail-logo-vein"
+        d="M31.8 49.4c1.1-11.5 5.8-21.6 14.1-30.1"
+      />
+      <circle className="leaftrail-logo-dot" cx="31.7" cy="38.6" r="5.6" />
+    </svg>
   )
 }
 
@@ -534,6 +563,7 @@ function App() {
   >('idle')
   const [isPickingMapLocation, setIsPickingMapLocation] = useState(false)
   const [mapPickCompleted, setMapPickCompleted] = useState(false)
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false)
 
   const t = translations[language]
   const userId = session?.user.id
@@ -639,6 +669,26 @@ function App() {
     document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en'
     document.title = APP_NAME
   }, [language])
+
+  useEffect(() => {
+    if (!isAccountMenuOpen) {
+      return
+    }
+
+    const handleEscapeKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsAccountMenuOpen(false)
+      }
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleEscapeKey)
+
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleEscapeKey)
+    }
+  }, [isAccountMenuOpen])
 
   useEffect(() => {
     let isActive = true
@@ -928,11 +978,13 @@ function App() {
     setProfile(null)
     setAuthMode('closed')
     setAuthMessage('')
+    setIsAccountMenuOpen(false)
   }
 
   const continueWithoutAccount = () => {
     setAuthMode('closed')
     setAuthMessage(t.authLocalMode)
+    setIsAccountMenuOpen(false)
   }
 
   const importLocalPlants = async () => {
@@ -1313,37 +1365,70 @@ function App() {
   return (
     <main className="app">
       <section className="hero">
-        <div className="plant-mark" aria-hidden="true">
-          <span></span>
-        </div>
+        <div className="brand-lockup">
+          <div className="plant-mark" aria-hidden="true">
+            <LeafTrailLogo />
+          </div>
 
-        <div className="hero-copy">
-          <p className="eyebrow">{t.appEyebrow}</p>
-          <h1>{APP_NAME}</h1>
-          <p className="intro">{t.appIntro}</p>
-        </div>
-
-        <div className="language-switcher" aria-label={t.languageLabel}>
-          <span>{t.languageLabel}</span>
-          <div>
-            <button
-              className={language === 'pt' ? 'language-option active' : 'language-option'}
-              type="button"
-              onClick={() => setLanguage('pt')}
-            >
-              {t.portuguese}
-            </button>
-            <button
-              className={language === 'en' ? 'language-option active' : 'language-option'}
-              type="button"
-              onClick={() => setLanguage('en')}
-            >
-              {t.english}
-            </button>
+          <div className="hero-copy">
+            <h1>{APP_NAME}</h1>
+            <p className="intro">{t.appTagline}</p>
           </div>
         </div>
 
-        <section className="auth-panel" aria-label={t.profile}>
+        <button
+          aria-controls="account-menu"
+          aria-expanded={isAccountMenuOpen}
+          aria-label={t.menuOpenLabel}
+          className="menu-button"
+          type="button"
+          onClick={() => setIsAccountMenuOpen(true)}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </section>
+
+      <div
+        aria-hidden={!isAccountMenuOpen}
+        className={
+          isAccountMenuOpen
+            ? 'account-menu-layer account-menu-layer-open'
+            : 'account-menu-layer'
+        }
+      >
+        <button
+          aria-label={t.menuCloseLabel}
+          className="account-menu-overlay"
+          type="button"
+          onClick={() => setIsAccountMenuOpen(false)}
+        ></button>
+
+        <aside
+          aria-label={t.menuTitle}
+          aria-modal="true"
+          className="account-drawer"
+          id="account-menu"
+          role="dialog"
+        >
+          <div className="account-drawer-header">
+            <div>
+              <p className="section-kicker">{t.menuTitle}</p>
+              <h2>{userId && profile ? t.profile : t.menuAccountTitle}</h2>
+            </div>
+
+            <button
+              aria-label={t.menuCloseLabel}
+              className="drawer-close-button"
+              type="button"
+              onClick={() => setIsAccountMenuOpen(false)}
+            >
+              ×
+            </button>
+          </div>
+
+          <section className="auth-panel" aria-label={t.profile}>
           {userId && profile ? (
             <>
               <div className="profile-summary">
@@ -1455,8 +1540,33 @@ function App() {
           )}
 
           {authMessage ? <p className="auth-message">{authMessage}</p> : null}
-        </section>
-      </section>
+          </section>
+
+          <section className="drawer-language" aria-label={t.languageLabel}>
+            <span>{t.languageLabel}</span>
+            <div>
+              <button
+                className={
+                  language === 'pt' ? 'language-option active' : 'language-option'
+                }
+                type="button"
+                onClick={() => setLanguage('pt')}
+              >
+                {t.portuguese}
+              </button>
+              <button
+                className={
+                  language === 'en' ? 'language-option active' : 'language-option'
+                }
+                type="button"
+                onClick={() => setLanguage('en')}
+              >
+                {t.english}
+              </button>
+            </div>
+          </section>
+        </aside>
+      </div>
 
       <section className="agenda-grid">
         <section className="agenda-panel">
@@ -1655,7 +1765,7 @@ function App() {
                     <Tooltip direction="top" offset={[0, -32]} opacity={0.95}>
                       {plant.name}
                     </Tooltip>
-                    <Popup>
+                    <Popup autoPan={false}>
                       <div className="map-popup">
                         <PlantPhoto
                           alt={plant.name}
